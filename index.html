@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aset Kantor — Pencatatan Sederhana</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Aset Kantor</h1>
+    <p class="subtitle">Tambah, edit, hapus, dan simpan aset — offline di browser</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <form id="assetForm">
+        <input type="hidden" id="assetId" />
+        <div class="row">
+          <label>Nama Aset</label>
+          <input id="name" required />
+        </div>
+        <div class="row">
+          <label>Kategori</label>
+          <input id="category" placeholder="Contoh: Elektronik / Meubel / Alat Tulis" />
+        </div>
+        <div class="row">
+          <label>Lokasi</label>
+          <input id="location" placeholder="Contoh: Ruang IT / Gudang" />
+        </div>
+        <div class="row">
+          <label>Tanggal Beli</label>
+          <input id="purchaseDate" type="date" />
+        </div>
+        <div class="row">
+          <label>Jumlah</label>
+          <input id="quantity" type="number" min="0" placeholder="Jumlah unit" />
+        </div>
+
+        <div class="row">
+          <label>Harga (IDR)</label>
+          <input id="price" type="number" min="0" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="saveBtn">Tambah Aset</button>
+          <button type="button" id="resetBtn">Bersihkan</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" placeholder="Cari nama, kategori, serial, lokasi..." />
+        <div class="tool-buttons">
+          <button id="exportBtn">Export JSON</button>
+          <button id="importBtn">Import JSON</button>
+          <input type="file" id="fileInput" accept=".json" style="display:none" />
+          <button id="clearAllBtn">Hapus Semua</button>
+        </div>
+      </div>
+
+      <table id="assetsTable">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Kategori</th>
+            <th>Lokasi</th>
+            <th>Tgl Beli</th>
+            <th>Jumlah</th>
+            <th>Harga</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="emptyNote" class="muted">Belum ada aset. Tambahkan lewat form di atas.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>Template sederhana — data tersimpan di browser (localStorage).</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
